@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Planet Fitness Itahari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=4" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">PLANET<span>FITNESS</span></div>
+      <p class="login-sub">Admin Dashboard</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="email" id="adminEmail" placeholder="Admin Email" required />
+        </div>
+        <div class="form-group">
+          <input type="password" id="adminPassword" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Login</button>
+        <div class="form-status" id="loginStatus"></div>
+      </form>
+      <a href="index.html" class="back-link">← Back to Website</a>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminDash" class="admin-dash" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-text">PLANET<em>FITNESS</em></span>
+        <span class="logo-sub">Admin Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="members">
+          <span class="nav-icon">👥</span> Members
+        </a>
+        <a href="#" class="nav-item" data-page="contacts">
+          <span class="nav-icon">✉️</span> Messages
+          <span class="nav-badge" id="contactsBadge" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="reviews">
+          <span class="nav-icon">⭐</span> Reviews
+          <span class="nav-badge" id="reviewsBadge" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="subscriptions">
+          <span class="nav-icon">💳</span> Subscriptions
+        </a>
+        <a href="#" class="nav-item" data-page="announcements">
+          <span class="nav-icon">📢</span> Announcements
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+        <a href="index.html" class="view-site">🌐 View Site</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="dash-header">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <div class="header-user">
+          <span id="adminName">Admin</span>
+          <div class="user-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard"><div id="debugMsg" style="color:#38ef7d;padding:8px;font-size:.85rem"></div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotal">—</span>
+              <span class="stat-label">Total Members</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statActive">—</span>
+              <span class="stat-label">Active Members</span>
+            </div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-icon">✉️</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statUnread">—</span>
+              <span class="stat-label">Unread Messages</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statPending">—</span>
+              <span class="stat-label">Pending Reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Members by Plan -->
+        <div class="dash-row">
+          <div class="dash-card">
+            <h3>Members by Plan</h3>
+            <div id="planBreakdown" class="plan-breakdown"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Recent Messages</h3>
+            <div id="recentContacts" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="page" id="page-members">
+        <div class="page-actions">
+          <input type="text" id="memberSearch" placeholder="Search members..." class="search-input" />
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="membersTable">
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Phone</th>
+                <th>Plan</th><th>Expiry</th><th>Status</th><th>Joined</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="membersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CONTACTS -->
+      <section class="page" id="page-contacts">
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Phone</th>
+                <th>Subject</th><th>Message</th><th>Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="contactsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="page" id="page-reviews">
+        <div class="reviews-admin-grid" id="reviewsAdminGrid"></div>
+      </section>
+
+      <!-- SUBSCRIPTIONS -->
+      <section class="page" id="page-subscriptions">
+        <div class="page-actions">
+          <button class="btn btn-primary" id="addSubBtn">+ Add Subscription</button>
+        </div>
+
+        <!-- Add Subscription Form -->
+        <div class="form-card" id="subForm" style="display:none;">
+          <h3>Add Membership Subscription</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Member ID</label>
+              <input type="number" id="subMemberId" placeholder="Member ID" />
+            </div>
+            <div class="form-group">
+              <label>Plan</label>
+              <select id="subPlanId">
+                <option value="1">Basic — Rs 2,500</option>
+                <option value="2">Pro — Rs 4,500</option>
+                <option value="3">Elite — Rs 7,500</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Start Date</label>
+              <input type="date" id="subStart" />
+            </div>
+            <div class="form-group">
+              <label>End Date</label>
+              <input type="date" id="subEnd" />
+            </div>
+            <div class="form-group">
+              <label>Amount Paid (Rs)</label>
+              <input type="number" id="subAmount" placeholder="e.g. 4500" />
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select id="subPayMethod">
+                <option>cash</option>
+                <option>esewa</option>
+                <option>khalti</option>
+                <option>bank_transfer</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes (optional)</label>
+            <input type="text" id="subNotes" placeholder="Any notes..." />
+          </div>
+          <button class="btn btn-primary" id="subSubmitBtn">Add Subscription</button>
+          <button class="btn btn-outline" id="subCancelBtn">Cancel</button>
+          <div class="form-status" id="subStatus"></div>
+        </div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="page" id="page-announcements">
+        <div class="form-card">
+          <h3>Create Announcement</h3>
+          <div class="form-group">
+            <input type="text" id="annTitle" placeholder="Announcement Title" />
+          </div>
+          <div class="form-group">
+            <textarea id="annContent" rows="3" placeholder="Announcement content (shown in banner)..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="annSubmitBtn">Post Announcement</button>
+          <div class="form-status" id="annStatus"></div>
+        </div>
+        <div class="ann-list" id="annList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit Member Modal -->
+  <div class="modal-overlay" id="editModal" style="display:none;">
+    <div class="modal">
+      <h3>Edit Member</h3>
+      <input type="hidden" id="editMemberId" />
+      <div class="form-group">
+        <label>Plan</label>
+        <select id="editPlan">
+          <option value="basic">Basic</option>
+          <option value="pro">Pro</option>
+          <option value="elite">Elite</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Plan Expiry Date</label>
+        <input type="date" id="editExpiry" />
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="editActive">
+          <option value="1">Active</option>
+          <option value="0">Inactive</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="editSaveBtn">Save Changes</button>
+        <button class="btn btn-outline" id="editCancelBtn">Cancel</button>
+      </div>
+      <div class="form-status" id="editStatus"></div>
+    </div>
+  </div>
+
+  <script src="js/admin.js?v=4"></script>
+</body>
+</html>
